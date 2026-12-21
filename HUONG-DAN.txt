@@ -1,0 +1,22 @@
+TrueVision TM (bản 1.2.0)
+
+Orderflow trên chart perp của Vest Markets (footprint, delta, CVD, DOM, Time & Sales). Không đăng nhập, không đọc số dư, không tự gửi lệnh.
+
+CÀI
+1. Mở chrome://extensions, bật Developer mode, bấm Load unpacked, chọn thư mục này.
+2. Mở ATAS X, gắn indicator "The Range · L2 Bridge (TradingView)" (file RangeL2Bridge.dll) lên một chart NQ hoặc ES.
+3. Mở chart perp trên Vest (NAS100-PERP), bấm tab logo ở mép màn hình.
+
+NGUỒN SỐ LIỆU
+- Mặc định: ATAS X (cổng 5311 trên máy), số NQ/ES dời theo chênh giá với chart perp.
+- Trên Vest có thể chọn lại nguồn "Vest" (lệnh khớp công khai của sàn) trong Cài đặt › Chung.
+
+CVD
+- Delta cộng dồn từ 18:00 New York, panel ở đáy chart (trên Tape nếu Tape đang bật). Kiểu vẽ: Đường hoặc Cột (xanh khi trên 0, xám khi dưới 0). Bật tắt và chỉnh chiều cao trong danh sách study.
+
+TRADINGTHINGS (sổ lệnh Level 2 và lệnh khớp NQ từ tradingthings.io, KHÔNG cần ATAS)
+1. Cần Python (python.org). Bấm đúp tradingthings\tt-bridge.bat: lần đầu tự cài gói websockets, rồi mở cổng ws://127.0.0.1:9001 (nhận số) và http://127.0.0.1:5312 (cho extension). Để cửa sổ đó mở. ES thì chạy: tt-bridge.bat ES 0.25
+2. Trên beta.tradingthings.io, mở chart NQ và bật script "Book to localhost" (mã nguồn tradingthings\bookToLocal.ts). Legend báo "localhost open", số "sent" tăng dần. Để tab đó hiện trên màn hình.
+3. Trong TrueVision TM: Cài đặt › Chung › Nguồn dữ liệu = TradingThings.
+- DOM, Time & Sales, footprint, profile, Delta Bars và CVD đều lấy từ TradingThings, dời theo chênh giá NQ với chart perp. Profile, footprint, CVD chỉ tính từ lúc tt-bridge chạy (về 0 lúc 18:00 New York).
+- Chỉ đọc số, không gửi lệnh.

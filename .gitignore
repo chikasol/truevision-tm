@@ -1,0 +1,9 @@
+key.txt
+rithmic.json
+rithmic/sdk/
+atas/*.dll
+__pycache__/
+tradingthings/TrueVision
+*.zip
+bin/
+obj/
